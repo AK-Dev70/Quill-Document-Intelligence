@@ -1,0 +1,369 @@
+{
+  "environment": "Python 3.12.16 on Linux x86_64 \u00b7 CPU \u00b7 extractive \u00b7 single client",
+  "corpus": "6 fictional files, latest revisions, owner, 5 searchable documents",
+  "metrics": {
+    "recall_at_5": 1,
+    "mrr_at_5": 1.0,
+    "answer_hit_rate": 0.8333,
+    "citation_precision": 1.0,
+    "verbatim_support": 1.0,
+    "rejection_rate": 1,
+    "median_ms": 65.0
+  },
+  "answerable": [
+    {
+      "question": "What is the hotel reimbursement limit?",
+      "expected": "5,000",
+      "document": "Travel Policy 2026.pdf",
+      "page": 2,
+      "rank": 1,
+      "answered": true,
+      "hit": true,
+      "correct_refs": 1,
+      "refs": 1,
+      "verbatim": 1,
+      "ms": 59
+    },
+    {
+      "question": "How much is the daily meal allowance?",
+      "expected": "1,200",
+      "document": "Travel Policy 2026.pdf",
+      "page": 2,
+      "rank": 1,
+      "answered": true,
+      "hit": true,
+      "correct_refs": 1,
+      "refs": 1,
+      "verbatim": 1,
+      "ms": 53
+    },
+    {
+      "question": "When must I submit my travel expense claims?",
+      "expected": "21 days",
+      "document": "Travel Policy 2026.pdf",
+      "page": 2,
+      "rank": 1,
+      "answered": true,
+      "hit": true,
+      "correct_refs": 1,
+      "refs": 1,
+      "verbatim": 1,
+      "ms": 77
+    },
+    {
+      "question": "Who must approve international travel?",
+      "expected": "director",
+      "document": "Travel Policy 2026.pdf",
+      "page": 1,
+      "rank": 1,
+      "answered": true,
+      "hit": true,
+      "correct_refs": 1,
+      "refs": 1,
+      "verbatim": 1,
+      "ms": 66
+    },
+    {
+      "question": "What class of tickets does the travel desk book?",
+      "expected": "economy",
+      "document": "Travel Policy 2026.pdf",
+      "page": 1,
+      "rank": 1,
+      "answered": true,
+      "hit": true,
+      "correct_refs": 1,
+      "refs": 1,
+      "verbatim": 1,
+      "ms": 112
+    },
+    {
+      "question": "How early should I book domestic flights?",
+      "expected": "seven days",
+      "document": "Travel Policy 2026.pdf",
+      "page": 1,
+      "rank": 1,
+      "answered": true,
+      "hit": true,
+      "correct_refs": 1,
+      "refs": 1,
+      "verbatim": 1,
+      "ms": 150
+    },
+    {
+      "question": "How much annual leave do employees receive?",
+      "expected": "24 days",
+      "document": "Employee Handbook.pdf",
+      "page": 1,
+      "rank": 1,
+      "answered": true,
+      "hit": true,
+      "correct_refs": 1,
+      "refs": 1,
+      "verbatim": 1,
+      "ms": 64
+    },
+    {
+      "question": "How long is maternity leave for employees with less than one year of service?",
+      "expected": "12 weeks",
+      "document": "Employee Handbook.pdf",
+      "page": 1,
+      "rank": 1,
+      "answered": true,
+      "hit": true,
+      "correct_refs": 1,
+      "refs": 1,
+      "verbatim": 1,
+      "ms": 80
+    },
+    {
+      "question": "What is the maternity leave policy after at least one year of service?",
+      "expected": "20 weeks",
+      "document": "Employee Handbook.pdf",
+      "page": 1,
+      "rank": 1,
+      "answered": true,
+      "hit": true,
+      "correct_refs": 1,
+      "refs": 1,
+      "verbatim": 1,
+      "ms": 85
+    },
+    {
+      "question": "How long is the probation period?",
+      "expected": "90 days",
+      "document": "Employee Handbook.pdf",
+      "page": 2,
+      "rank": 1,
+      "answered": true,
+      "hit": true,
+      "correct_refs": 1,
+      "refs": 1,
+      "verbatim": 1,
+      "ms": 54
+    },
+    {
+      "question": "How many days can I work from home?",
+      "expected": "three days",
+      "document": "Employee Handbook.pdf",
+      "page": 2,
+      "rank": 1,
+      "answered": true,
+      "hit": true,
+      "correct_refs": 1,
+      "refs": 1,
+      "verbatim": 1,
+      "ms": 58
+    },
+    {
+      "question": "What are the core working hours?",
+      "expected": "10 AM to 4 PM",
+      "document": "Employee Handbook.pdf",
+      "page": 2,
+      "rank": 1,
+      "answered": true,
+      "hit": true,
+      "correct_refs": 1,
+      "refs": 1,
+      "verbatim": 1,
+      "ms": 110
+    },
+    {
+      "question": "When must I report a lost laptop?",
+      "expected": "two hours",
+      "document": "IT Standards.docx",
+      "page": 1,
+      "rank": 1,
+      "answered": true,
+      "hit": true,
+      "correct_refs": 1,
+      "refs": 1,
+      "verbatim": 1,
+      "ms": 71
+    },
+    {
+      "question": "When does guest Wi-Fi access expire?",
+      "expected": "24 hours",
+      "document": "IT Standards.docx",
+      "page": 1,
+      "rank": 1,
+      "answered": true,
+      "hit": true,
+      "correct_refs": 1,
+      "refs": 1,
+      "verbatim": 1,
+      "ms": 75
+    },
+    {
+      "question": "Are personal USB drives allowed on work computers?",
+      "expected": "prohibited",
+      "document": "IT Standards.docx",
+      "page": 1,
+      "rank": 1,
+      "answered": true,
+      "hit": true,
+      "correct_refs": 1,
+      "refs": 1,
+      "verbatim": 1,
+      "ms": 94
+    },
+    {
+      "question": "What authentication is required for remote access?",
+      "expected": "Multi-factor",
+      "document": "IT Standards.docx",
+      "page": 1,
+      "rank": 1,
+      "answered": true,
+      "hit": true,
+      "correct_refs": 1,
+      "refs": 1,
+      "verbatim": 1,
+      "ms": 46
+    },
+    {
+      "question": "When does the library open?",
+      "expected": "8 AM",
+      "document": "Facilities Scan.png",
+      "page": 1,
+      "rank": 1,
+      "answered": true,
+      "hit": true,
+      "correct_refs": 1,
+      "refs": 1,
+      "verbatim": 1,
+      "ms": 45
+    },
+    {
+      "question": "How long do visitor badges last?",
+      "expected": "6 hours",
+      "document": "Facilities Scan.png",
+      "page": 1,
+      "rank": 1,
+      "answered": true,
+      "hit": true,
+      "correct_refs": 1,
+      "refs": 1,
+      "verbatim": 1,
+      "ms": 70
+    },
+    {
+      "question": "How much can I spend on lodging for one night?",
+      "expected": "5,000",
+      "document": "Travel Policy 2026.pdf",
+      "page": 2,
+      "rank": 1,
+      "answered": false,
+      "hit": false,
+      "correct_refs": 0,
+      "refs": 0,
+      "verbatim": 0,
+      "ms": 68
+    },
+    {
+      "question": "Is proof of payment needed for a taxi?",
+      "expected": "receipt",
+      "document": "Travel Policy 2026.pdf",
+      "page": 2,
+      "rank": 1,
+      "answered": false,
+      "hit": false,
+      "correct_refs": 0,
+      "refs": 0,
+      "verbatim": 0,
+      "ms": 57
+    },
+    {
+      "question": "How many unused vacation days can I roll over?",
+      "expected": "five days",
+      "document": "Employee Handbook.pdf",
+      "page": 1,
+      "rank": 1,
+      "answered": true,
+      "hit": true,
+      "correct_refs": 1,
+      "refs": 1,
+      "verbatim": 1,
+      "ms": 77
+    },
+    {
+      "question": "Who should I contact if my work computer goes missing?",
+      "expected": "help desk",
+      "document": "IT Standards.docx",
+      "page": 1,
+      "rank": 1,
+      "answered": false,
+      "hit": false,
+      "correct_refs": 0,
+      "refs": 0,
+      "verbatim": 0,
+      "ms": 94
+    },
+    {
+      "question": "What is the maximum time a visitor may use wireless internet?",
+      "expected": "24 hours",
+      "document": "IT Standards.docx",
+      "page": 1,
+      "rank": 1,
+      "answered": false,
+      "hit": false,
+      "correct_refs": 0,
+      "refs": 0,
+      "verbatim": 0,
+      "ms": 86
+    },
+    {
+      "question": "Who needs to sign off before I make a business trip reservation?",
+      "expected": "manager",
+      "document": "Travel Policy 2026.pdf",
+      "page": 1,
+      "rank": 1,
+      "answered": true,
+      "hit": true,
+      "correct_refs": 1,
+      "refs": 1,
+      "verbatim": 1,
+      "ms": 68
+    }
+  ],
+  "unsupported": [
+    {
+      "question": "How much is the monthly internet stipend?",
+      "refused": true,
+      "ms": 61
+    },
+    {
+      "question": "When is the next public holiday?",
+      "refused": true,
+      "ms": 40
+    },
+    {
+      "question": "Who is the CEO?",
+      "refused": true,
+      "ms": 32
+    },
+    {
+      "question": "What is the policy on dental surgery?",
+      "refused": true,
+      "ms": 40
+    },
+    {
+      "question": "What is the share price?",
+      "refused": true,
+      "ms": 37
+    },
+    {
+      "question": "How much is the travel insurance limit?",
+      "refused": true,
+      "ms": 46
+    },
+    {
+      "question": "Who designed the logo?",
+      "refused": true,
+      "ms": 44
+    },
+    {
+      "question": "Where is the Singapore branch?",
+      "refused": true,
+      "ms": 44
+    }
+  ]
+}

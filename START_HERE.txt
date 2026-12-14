@@ -1,0 +1,69 @@
+QUILL  /  ENTERPRISE DOCUMENT INTELLIGENCE
+Windows 10 or 11  |  64-bit Python 3.12  |  No paid API key
+
+FIRST RUN
+
+1. Right-click the ZIP and choose Extract All. Put the folder somewhere
+   writable, such as C:\Projects\Quill. Do not run from inside the ZIP.
+2. Open the extracted project folder. Double-click Start Quill.cmd.
+   This creates .venv and downloads Python packages plus two verified
+   neural search models. Allow several minutes and keep the window open.
+   Internet is required for setup. Allow about 2 GB free disk space.
+3. If a browser does not open, visit http://127.0.0.1:8765 once the
+   terminal shows that the application has started.
+4. Create your first administrator account. Use a username of 3 to 32
+   letters, digits, dots, dashes or underscores and a password with at
+   least 12 characters. Save it securely. There is no email reset service.
+5. Click Load demo documents and wait for all six files to be indexed.
+   All Northstar documents are fictional. No actual employee data is needed.
+
+TRY THE WORKFLOW
+
+* Ask "What is the hotel reimbursement limit?" Expect INR 5,000 per night.
+  Click the numbered source. Page 2 is highlighted in the extracted text.
+* In the same chat ask "What about 2025?" Expect INR 4,000.
+* Open Compare and compare Travel Policy 2025 against Travel Policy 2026.
+  Review changes to the hotel limit, meal allowance and claim deadline.
+* Open Documents. Read or summarize the handbook. Check Facilities Scan
+  for the OCR output. Upload a PDF of your own and choose its visibility.
+* Ask "What is the stock price?" Quill should decline. If a useful question
+  gets declined, rephrase it or use the magnifying glass to find passages.
+* In Members, add a reader. Sign in as the reader in a private browser
+  window. The reader should see five demo documents. Finance Brief.txt
+  is private to the administrator who loaded the demo.
+
+OPTIONAL LOCAL LANGUAGE MODEL
+
+Stop the running server first with Ctrl+C. Double-click Start with Qwen.cmd.
+This downloads an extra runtime and a 491 MB Qwen model on first use.
+It uses your CPU. No external language-model account or API key is needed.
+The regular Start Quill.cmd uses neural search with exact source excerpts.
+Qwen adds constrained text generation and may take longer. The screen
+identifies each answer mode. Review the evidence before relying on answers.
+
+REOPEN AND TROUBLESHOOT
+
+* Press Ctrl+C in the terminal to stop. Reopen with the same launcher.
+  Closing only the browser leaves the server running.
+* For a manual start, open PowerShell in this folder and run
+      py -3.12 launch.py
+  For on-device generation, use
+      py -3.12 launch.py --qwen
+* Missing Python? Install 64-bit Python 3.12 with pip and the Python launcher.
+  Official downloads are at https://www.python.org/downloads/windows/
+* Download failed? Check access to PyPI and Hugging Face. The optional
+  Windows Qwen runtime also downloads from GitHub. Retry the launcher.
+  Never disable certificate or model checksum checks.
+* If port 8765 is already busy, stop the earlier server, or in PowerShell run
+      $env:QUILL_PORT="8766"
+      py -3.12 launch.py
+  Then use http://127.0.0.1:8766
+* If you move the folder after setup, stop Quill and rename .venv to
+  .venv-old. Start again to recreate the Python environment.
+* The data folder holds accounts, extracted text, vectors and chats in
+  SQLite. Stop the app before backing up the whole data folder. Preserve
+  your original uploads separately. Use a private, encrypted local drive.
+* Keep data, .venv, models, private files and secrets out of GitHub.
+  Keep the samples folder limited to the provided fictional examples.
+
+See README.md and docs/OPERATIONS.md for the API, testing and Docker.
