@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quill · Enterprise Document Intelligence</title>
+<meta name="description" content="Explore a local document intelligence app with hybrid search, OCR and answers backed by page citations.">
+<link rel="icon" href="quill.svg">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f8f3;color:#14372f;font:16px/1.6 system-ui,sans-serif}
+main,nav,footer{width:min(90%,1080px);margin:auto}
+nav,footer,.tabs,.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{padding:21px 0;border-bottom:1px solid #d6e0d7}
+.brand{font:34px Georgia;display:flex;align-items:center;gap:8px;letter-spacing:-1.7px}
+a{color:#17614e;text-underline-offset:4px}
+nav a,.tabs a{font-size:14px;font-weight:600}
+.hero{padding:54px 0 28px}
+h1,h2{font:normal clamp(39px,5.2vw,72px)/1.07 Georgia;letter-spacing:-.047em;margin:10px 0 14px}
+h2{font-size:clamp(32px,4vw,48px)}
+em{color:#1c7359}
+p{color:#4f6962;max-width:740px;margin:12px 0}
+small{color:#ae4529;font-size:11px;text-transform:uppercase;font-weight:700;letter-spacing:1.6px}
+button{cursor:pointer;color:inherit;background:transparent;text-align:left;border:1px solid #d5dfd5;font:inherit;border-radius:12px;padding:13px 18px}
+button[aria-pressed=true]{background:#153d33;color:white;border-color:#153d33}
+button:hover{border-color:#21715b}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #ed865c;outline-offset:2px}
+.grid{display:grid;grid-template-columns:2fr 3fr;gap:20px;align-items:start}
+#questions{display:grid;gap:10px}
+article{border:1px solid #d5dfd5;background:white;border-radius:18px;padding:clamp(20px,3.3vw,36px)}
+#answer{font:normal clamp(22px,2.3vw,29px)/1.3 Georgia;margin:18px 0 24px;color:#173f35}
+#latency{font-size:13px;color:#577069}
+details{padding:15px;border-radius:10px;background:#f2f6f0}
+summary{cursor:pointer;font-size:14px;font-weight:600}
+#evidence p{font-size:14px;line-height:1.65}
+mark{background:#ffdfab;color:#4a3515;padding:2px}
+section{padding:45px 0}
+.tabs{justify-content:start;gap:8px;margin:24px 0 18px}
+.tabs button{font-size:14px;padding:8px 14px}
+#shot{display:block;width:100%;border:1px solid #d1dfd6;border-radius:15px;box-shadow:0 16px 46px #0e312613}
+footer{margin-top:12px;border-top:1px solid #cad9cf;padding:24px 0 38px;font-size:14px}
+.action{display:inline-block;background:#185f4a;color:white;border-radius:11px;padding:12px 19px;text-decoration:none;margin-top:15px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.hero{padding-top:32px}section{padding:30px 0}#questions button{font-size:14px;padding:10px 13px}}
+</style>
+</head>
+<body>
+<nav><div class="brand"><img src="quill.svg" alt="" width="36">Quill</div><a href="https://github.com/AK-Dev70/Quill-Document-Intelligence">View on GitHub ↗</a></nav>
+<main>
+<div class="hero">
+<small>Enterprise Document Intelligence</small>
+<h1>Ask a question. <em>Check the source.</em></h1>
+<p>Choose a question to inspect a recorded answer from Quill’s local Qwen model. Each example uses fictional Northstar policies. The full application runs on your computer.</p>
+</div>
+<div class="grid">
+<div id="questions"></div>
+<article aria-live="polite">
+<div class="top"><small id="mode">Recorded answers</small><span id="latency"></span></div>
+<p id="answer">Loading the examples…</p>
+<details id="source" hidden open><summary id="location"></summary><div id="evidence"></div></details>
+</article>
+</div>
+<section>
+<small>Inside the application</small><h2>Follow the evidence</h2>
+<div class="tabs" id="shots"></div>
+<a id="zoom" href="workspace.png"><img id="shot" alt="Quill workspace" src="workspace.png" width="1400"></a>
+</section>
+<section>
+<small>Run it locally</small><h2>Explore your own documents</h2>
+<p>On Windows, install 64-bit Python 3.12, extract the project and open <b>Start Quill.cmd</b>. To generate answers on your CPU, use <b>Start with Qwen.cmd</b>. Both launchers download dependencies on first use.</p>
+<a class="action" href="https://github.com/AK-Dev70/Quill-Document-Intelligence/archive/refs/heads/main.zip">Download project ↓</a>
+</section>
+</main>
+<footer><a href="https://www.linkedin.com/in/aniket-kumar-shaw07/">Aniket Kumar Shaw</a><a href="https://github.com/AK-Dev70/Quill-Document-Intelligence/blob/main/bench/results.json">Review benchmark results ↗</a></footer>
+<script>
+const el=id=>document.getElementById(id);
+function options(id,items,show){
+  const group=el(id);
+  items.forEach((label,index)=>{
+    const btn=document.createElement('button');
+    btn.textContent=label;
+    btn.onclick=()=>{
+      for(const control of group.children) control.setAttribute('aria-pressed',String(control===btn));
+      show(index);
+    };
+    group.append(btn);
+  });
+  group.children[0].click();
+}
+const views=['Workspace','Answer','Citation','Comparison','Documents'];
+options('shots',views,i=>{
+  el('shot').src=el('zoom').href=views[i].toLowerCase()+'.png';
+  el('shot').alt='Quill '+views[i].toLowerCase()+' screen';
+});
+fetch('examples.json').then(r=>r.json()).then(examples=>{
+  options('questions',examples.map(t=>t.question),i=>{
+    const t=examples[i],s=t.sources[0];
+    el('mode').textContent=t.mode;
+    el('latency').textContent=(t.elapsed/1000).toFixed(2)+' s · '+t.tokens+' tokens';
+    el('answer').textContent=t.lines[0].text;
+    el('source').hidden=!s;
+    el('evidence').replaceChildren();
+    if(!s)return;
+    el('source').open=true;
+    el('location').textContent=s.name+' · Page '+s.page;
+    for(const line of s.extract){
+      const p=document.createElement('p');
+      const content=document.createElement(line===s.quote?'mark':'span');
+      content.textContent=line;
+      p.append(content);
+      el('evidence').append(p);
+    }
+  });
+}).catch(()=>{el('answer').textContent='Examples could not load. See the screenshots below or open the repository.'});
+</script>
+</body></html>

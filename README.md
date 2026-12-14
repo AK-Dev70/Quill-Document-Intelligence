@@ -2,6 +2,10 @@
 
 Search internal documents, check every answer against its source and compare policy revisions. Quill runs on a CPU and includes six fictional Northstar documents for a reproducible demonstration.
 
+[Explore the interactive walkthrough](https://ak-dev70.github.io/Quill-Document-Intelligence/) · [Download the project](https://github.com/AK-Dev70/Quill-Document-Intelligence/archive/refs/heads/main.zip) · [View build checks](https://github.com/AK-Dev70/Quill-Document-Intelligence/actions)
+
+The walkthrough uses four recorded examples. Run the app locally to upload files and ask your own questions.
+
 **Project owner** · [Aniket Kumar Shaw](https://www.linkedin.com/in/aniket-kumar-shaw07/)
 
 ![Quill workspace with three suggested questions](docs/workspace.png)

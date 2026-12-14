@@ -1,0 +1,106 @@
+[
+  {
+    "mode": "LLM \u00b7 checked",
+    "sources": [
+      {
+        "doc": 6,
+        "name": "Travel Policy 2026.pdf",
+        "page": 2,
+        "unit": "Page",
+        "quote": "The hotel reimbursement limit is INR 5,000 per night for domestic business travel.",
+        "revision": 2026,
+        "extract": [
+          "Reimbursement limits",
+          "The hotel reimbursement limit is INR 5,000 per night for domestic business travel.",
+          "The daily meal allowance is INR 1,200 per employee during business travel.",
+          "Employees must submit travel expense claims within 21 days of returning.",
+          "Taxi fares are reimbursed at actual cost with an itemized receipt."
+        ]
+      }
+    ],
+    "lines": [
+      {
+        "text": "The hotel reimbursement limit is INR 5,000 per night for domestic business travel.",
+        "ref": 0
+      }
+    ],
+    "tokens": 132,
+    "cost": 0,
+    "question": "What is the hotel reimbursement limit?",
+    "elapsed": 1503
+  },
+  {
+    "mode": "LLM \u00b7 checked",
+    "sources": [
+      {
+        "doc": 6,
+        "name": "Travel Policy 2026.pdf",
+        "page": 2,
+        "unit": "Page",
+        "quote": "The daily meal allowance is INR 1,200 per employee during business travel.",
+        "revision": 2026,
+        "extract": [
+          "Reimbursement limits",
+          "The hotel reimbursement limit is INR 5,000 per night for domestic business travel.",
+          "The daily meal allowance is INR 1,200 per employee during business travel.",
+          "Employees must submit travel expense claims within 21 days of returning.",
+          "Taxi fares are reimbursed at actual cost with an itemized receipt."
+        ]
+      }
+    ],
+    "lines": [
+      {
+        "text": "The daily meal allowance is INR 1,200 per employee during business travel.",
+        "ref": 0
+      }
+    ],
+    "tokens": 131,
+    "cost": 0,
+    "question": "How much is the daily meal allowance?",
+    "elapsed": 1057
+  },
+  {
+    "mode": "LLM \u00b7 checked",
+    "sources": [
+      {
+        "doc": 1,
+        "name": "Employee Handbook.pdf",
+        "page": 1,
+        "unit": "Page",
+        "quote": "Employees with less than one year of service receive 12 weeks of paid maternity leave.",
+        "revision": 1,
+        "extract": [
+          "Leave and benefits",
+          "Full-time employees receive 24 days of paid annual leave each calendar year.",
+          "Employees with less than one year of service receive 12 weeks of paid maternity leave.",
+          "Employees with at least one year of service receive 20 weeks of paid maternity leave.",
+          "Unused annual leave can be carried forward up to a maximum of five days."
+        ]
+      }
+    ],
+    "lines": [
+      {
+        "text": "Employees with less than one year of service receive 12 weeks of paid maternity leave.",
+        "ref": 0
+      }
+    ],
+    "tokens": 136,
+    "cost": 0,
+    "question": "How long is maternity leave for employees with less than one year of service?",
+    "elapsed": 1062
+  },
+  {
+    "mode": "Insufficient evidence",
+    "sources": [],
+    "lines": [
+      {
+        "text": "I could not find sufficient information in the authorized documents to answer this question.",
+        "ref": null
+      }
+    ],
+    "tokens": 0,
+    "cost": 0,
+    "question": "What is the stock price?",
+    "elapsed": 51
+  }
+]
